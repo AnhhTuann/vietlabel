@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: vietlabel-api
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run db:ensure && node --import tsx server.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: API_ONLY
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: UPLOAD_STORAGE_BACKEND
+        value: postgres
+      - key: AI_PROVIDER
+        value: rules
+  - type: web
+    name: vietlabel-frontend
+    runtime: static
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://vietlabel-api.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html

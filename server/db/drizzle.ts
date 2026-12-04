@@ -12,11 +12,11 @@ if (!connectionString) {
   );
 }
 
-const pool = new Pool({
+export const pool = new Pool({
   connectionString,
-  max: 10,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 5000,
+  max: 5,
+  idleTimeoutMillis: 10000,
+  connectionTimeoutMillis: 10000,
 });
 
 pool.on('error', (err) => {
@@ -26,8 +26,6 @@ pool.on('error', (err) => {
 export const pgDb = drizzle(pool, { schema });
 
 export async function testConnection(): Promise<void> {
-  const client = await pool.connect();
-  await client.query('SELECT 1');
-  client.release();
+  await pool.query('SELECT 1');
   console.log('[DB] PostgreSQL connection OK');
 }

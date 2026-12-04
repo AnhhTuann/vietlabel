@@ -1,9 +1,9 @@
+import { AlertCircle, ArrowRight, Lock, Mail, ShieldCheck } from 'lucide-react';
 import React, { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ShieldCheck, Lock, Mail, AlertCircle, ArrowRight } from 'lucide-react';
-import { useAdminAuth } from '../../contexts/AdminAuthContext';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
+import { useAdminAuth } from '../../contexts/AdminAuthContext';
 
 export const AdminLoginPage: React.FC = () => {
   const { login, isAuthenticated } = useAdminAuth();
@@ -120,7 +120,10 @@ export const AdminLoginPage: React.FC = () => {
         {showForgotNotice && (
           <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800 space-y-1">
             <span className="font-bold block">Khôi phục mật khẩu:</span>
-            <p>Vui lòng liên hệ quản trị viên hệ thống hoặc Hotline kỹ thuật nội bộ để đặt lại mật khẩu an toàn.</p>
+            <p>
+              Vui lòng liên hệ quản trị viên hệ thống hoặc Hotline kỹ thuật nội bộ để đặt lại mật
+              khẩu an toàn.
+            </p>
           </div>
         )}
       </div>

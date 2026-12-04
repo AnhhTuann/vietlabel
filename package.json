@@ -12,7 +12,8 @@
     "db:migrate": "tsx server/db/migrate.ts",
     "test": "tsx --test tests/*.test.ts",
     "ingest": "tsx -e \"import { loadKnowledgeBase } from './server/lib/rag'; console.log('Ingested chunks:', loadKnowledgeBase().length);\"",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "db:ensure": "tsx server/db/ensureRuntimeSchema.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -29,7 +30,6 @@
     "clsx": "^2.1.1",
     "compression": "^1.8.2",
     "dotenv": "^17.2.3",
-    "drizzle-kit": "^0.31.11",
     "drizzle-orm": "^0.45.4",
     "embla-carousel-react": "^8.6.0",
     "express": "^4.21.2",
@@ -57,5 +57,12 @@
     "esbuild": "^0.28.2",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "@vercel/cli-config": {
+      "zod": "$zod"
+    },
+    "ws": "^8.23.0",
+    "cross-spawn": "^7.1.0"
   }
 }

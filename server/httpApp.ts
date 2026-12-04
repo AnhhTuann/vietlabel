@@ -1,6 +1,7 @@
 import compression from 'compression';
 import express, { NextFunction, Request, Response } from 'express';
 // import helmet from 'helmet'; // TODO: Install helmet when npm is working
+import { pool } from './db/drizzle.js';
 import { adminRouter } from './routes/admin.js';
 import { applicationsRouter } from './routes/applications.js';
 import { chatRouter } from './routes/chat.js';
@@ -57,13 +58,22 @@ export function createHttpApp() {
   app.use('/api/admin', adminRouter);
   app.use('/api/cms', cmsRouter);
 
-  app.get('/api/health', (_req: Request, res: Response) => {
+  app.get('/api/health', async (_req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      await pool.query('SELECT 1');
+    } catch {
+      res.status(503).json({ status: 'unavailable' });
+      return;
+    }
     res.json({
       status: 'ok',
       service: 'Vietlabel AI Advisor API',
       timestamp: new Date().toISOString(),
     });
   });
+
+  app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
 
   app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
     console.error('Unhandled server error:', err);
